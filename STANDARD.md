@@ -11,12 +11,12 @@ Any new quiz game for Ahmed starts from these settings unless he changes one.
 
 ## Scoring
 - Correct answer: **+15** (the question's own value).
-- Wrong answer: **flat −5** for the answering team (was −15).
+- Wrong answer: **flat −15** for the answering team (no doubling).
 - Points never depend on how fast the team answers.
 
 ## Marking
 - **Automatic**: the teacher never presses Check / Okay / Oops. Tapping an option shows it (green if correct, red if wrong, correct option also shown) and the result is applied by itself after about a second.
-- The card shows a verdict line: "Correct +15" or "Wrong −5".
+- The card shows a verdict line: "Correct +15" or "Wrong −15".
 
 ## Power-ups (about 1 tile in 5)
 Kinds: **Steal**, **Swap**, **Freeze**. Nothing doubles any amount (no Double Points, no Bomb, no bonus).
