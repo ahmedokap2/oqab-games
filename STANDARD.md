@@ -18,7 +18,7 @@ Any new quiz game for Ahmed starts from these settings unless he changes one.
 - **Automatic**: the teacher never presses Check / Okay / Oops. Tapping an option shows it (green if correct, red if wrong, correct option also shown) and the result is applied by itself after about a second.
 - The card shows a verdict line: "Correct +15" or "Wrong −5".
 
-## Power-ups (about 1 tile in 10)
+## Power-ups (about 1 tile in 5)
 Kinds: **Steal**, **Swap**, **Freeze**. Nothing doubles any amount (no Double Points, no Bomb, no bonus).
 - Steal: earned by a **correct** answer; takes the question's points (15) from a team the teacher picks; a team can go **below zero**.
 - Swap: needs **no** correct answer; moves exactly **10 marks** between the answering team and the team the teacher picks.
