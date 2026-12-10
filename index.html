@@ -225,7 +225,7 @@ let settings=Object.assign({n:5,names:defNames(),sound:true,dark:false,timer:0,s
 if(!Array.isArray(settings.names)||settings.names.length<10)settings.names=defNames().map((d,i)=>(settings.names&&settings.names[i])||d);
 let games=store.get('oqg.games.v1',null);
 if(!Array.isArray(games)||!games.length){games=JSON.parse(JSON.stringify(SEED));store.set('oqg.games.v1',games)}
-const SEEDV='2026-12-10g';
+const SEEDV='2026-12-11a';
 const LOCK_SALT='oqab-games-lock';   // mixed into the code before hashing; keep it as it is
 const LOCK_HASH='9fab483a31187af096e32684f45a02b27f629c1af8da23ee83c33f196a49b3db';   // SHA-256 of LOCK_SALT + ':' + the code. The digits themselves are not in this file.
 // to change the code: run sha256 of  LOCK_SALT + ':' + newcode  and paste the hex here
