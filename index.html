@@ -16,6 +16,8 @@ body{margin:0;font-family:"Bree Serif",Georgia,"Times New Roman",serif;color:var
 body.play,body.mode-bg{background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px)}body.play .topbar h2,body.play .topbar .pill{color:#fff}body.play .credit{color:#dbe7ff}body.play .credit a{color:#9fc9ff}
 button{font-family:inherit;font-size:1rem;cursor:pointer;border:0;color:#fff;border-radius:.4rem;padding:.6rem 1rem;min-height:2.75rem;line-height:1.1}
 button:disabled{opacity:.45;cursor:not-allowed}
+.ch:disabled{opacity:1}
+.ch[data-s=dim]:disabled{opacity:.82}
 input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
 .nav{background:var(--dark);color:#ddd;display:flex;align-items:center;gap:.25rem;padding:0 .75rem;min-height:2.8rem;flex-wrap:wrap}
 .nav .brand{font-size:1.25rem;color:#fff;margin-right:1rem;background:none;padding:.4rem 0;min-height:0}
@@ -202,7 +204,7 @@ html.dark #nav-more-panel .tool{background:#1b1d2a;color:#eee;border-color:#3a41
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<footer class="credit"><img class="oq-avatar foot-av" src="photo-96.webp" width="26" height="26" alt="" decoding="async">Created by <b>Mr. Ahmed Oqab</b><span class="ver" style="display:block;font-size:.72rem;letter-spacing:.05em;margin-top:.2rem;font-weight:normal;opacity:.75">v1.5 · 11 Dec 2026</span><span class="wa-row"><a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950" title="WhatsApp Saudi Arabia"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">SA</span></a><a class="wa" href="https://wa.me/201154348709" target="_blank" rel="noopener" aria-label="WhatsApp Egypt, +20 11 5434 8709" title="WhatsApp Egypt"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">EG</span></a></span></footer>
+<footer class="credit"><img class="oq-avatar foot-av" src="photo-96.webp" width="26" height="26" alt="" decoding="async">Created by <b>Mr. Ahmed Oqab</b><span class="ver" style="display:block;font-size:.72rem;letter-spacing:.05em;margin-top:.2rem;font-weight:normal;opacity:.75">v1.6 · 11 Dec 2026</span><span class="wa-row"><a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950" title="WhatsApp Saudi Arabia"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">SA</span></a><a class="wa" href="https://wa.me/201154348709" target="_blank" rel="noopener" aria-label="WhatsApp Egypt, +20 11 5434 8709" title="WhatsApp Egypt"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">EG</span></a></span></footer>
 <div id="toast"></div>
 <div id="fx"></div>
 <script>
@@ -468,14 +470,14 @@ function resolveQ(ok){
   session.used[cur.i]=ok?'ok':'no';
   if(sp==='swap'){cur.sp='swap';cur.spMsg='';sPower();saveSession();render();return}
   if(ok){
-    t[cur.to].score+=base;
+    if(!cur.paid){t[cur.to].score+=base;cur.paid=1;}
     const msg=t[cur.to].name+' +'+base;
     sOk();
     if(sp){cur.sp=sp;cur.spMsg=msg;sPower();saveSession();render();return}
     finishTurn(false,msg);
   }else{
     sNo();
-    const tt=t[session.turn];tt.score-=WRONG;
+    const tt=t[session.turn];if(!cur.paid){tt.score-=WRONG;cur.paid=1;}
     finishTurn(false,tt.name+' -'+WRONG+' (wrong answer)');
   }
 }
@@ -663,7 +665,7 @@ document.addEventListener('click',e=>{
     case 'tile':sClick();openQ(i);{const sp=session&&session.special&&session.special[i];if(sp)setTimeout(sPower,150)}break;
     case 'nextq':openQ(session.order[session.pos]);break;
     case 'closeq':if(session.mode==='quick'){go('home')}else{cur=null;clearInterval(timerId);render()}break;
-    case 'pick':if(cur&&!cur.revealed){sPick();cur.picked=i;cur.revealed=true;clearInterval(timerId);cur.ans=i===gameById(session.gid).qs[cur.i].a;render();setTimeout(function(){var b=document.querySelector('[data-act="qcont"]');if(b)try{b.scrollIntoView({block:'center'})}catch(e){}},60)}break;
+    case 'pick':if(cur&&!cur.revealed){sPick();cur.picked=i;cur.revealed=true;clearInterval(timerId);cur.ans=i===gameById(session.gid).qs[cur.i].a;if(!cur.paid){cur.paid=1;var _q=gameById(session.gid).qs[cur.i];if(cur.ans)session.teams[cur.to].score+=(_q.p||15);else session.teams[session.turn].score-=WRONG;saveSession();}render();setTimeout(function(){var b=document.querySelector('[data-act="qcont"]');if(b)try{b.scrollIntoView({block:'nearest'})}catch(e){}},60)}break;
     case 'qcont':if(cur&&cur.revealed)resolveQ(cur.ans);break;
     case 'check':revealQ();break;
     case 'to':cur.to=i;render();break;
