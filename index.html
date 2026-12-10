@@ -505,7 +505,7 @@ function spModal(){
   if(sp==='steal'){
     inner='<p><b>'+esc(t[cur.to].name)+'</b> answered correctly! Choose a team to take the question points from (a team can go below zero):</p><div class="sp-teams">'+t.map((x,i)=>i===cur.to?'':'<button class="b-dark sp-t" data-act="sp-target" data-i="'+i+'"><span>'+esc(x.name)+'</span><b>'+x.score+' pts</b></button>').join('')+'</div><div class="actions" style="justify-content:center;margin-top:.8rem"><button class="b-dark big" data-act="sp-cancel">Cancel (no steal)</button></div>';
   }else if(sp==='swap'){
-    inner='<p><b>'+esc(t[cur.to].name)+'</b> swaps '+SWAPMARKS+' marks with the team you pick. '+SWAPMARKS+' moves from that team to '+esc(t[cur.to].name)+', and the question\u2019s own points are not added. A team can go below zero.</p><div class="sp-teams">'+t.map((x,i)=>i===cur.to?'':'<button class="b-dark sp-t" data-act="sp-swap" data-i="'+i+'"><span>'+esc(x.name)+'</span><b>'+x.score+' \u2192 '+(x.score-SWAPMARKS)+'</b></button>').join('')+'</div><div class="actions" style="justify-content:center;margin-top:.8rem"><button class="b-dark big" data-act="sp-cancel">Cancel (no swap)</button></div>';
+    inner='<p><b>'+esc(t[cur.to].name)+'</b> swaps '+SWAPMARKS+' marks with the team you pick. '+SWAPMARKS+' moves from that team to '+esc(t[cur.to].name)+', up to what that team actually has, so a team never goes below zero. The question\u2019s own points are not added.</p><div class="sp-teams">'+t.map((x,i)=>i===cur.to?'':'<button class="b-dark sp-t" data-act="sp-swap" data-i="'+i+'"'+(x.score<=0?' disabled':'')+'><span>'+esc(x.name)+'</span><b>'+x.score+' \u2192 '+(x.score-Math.min(SWAPMARKS,Math.max(0,x.score)))+(x.score<=0?' (nothing to swap)':'')+'</b></button>').join('')+'</div><div class="actions" style="justify-content:center;margin-top:.8rem"><button class="b-dark big" data-act="sp-cancel">Cancel (no swap)</button></div>';
   }else if(sp==='freeze'){
     inner='<p>'+esc(cur.spMsg)+'<br>Choose a team to lose their next turn:</p><div class="sp-teams">'+t.map((x,i)=>i===cur.to?'':'<button class="b-dark sp-t" data-act="sp-freeze" data-i="'+i+'"><span>'+esc(x.name)+'</span><b>'+x.score+' pts</b></button>').join('')+'</div><div class="actions" style="justify-content:center;margin-top:.8rem"><button class="b-dark big" data-act="sp-cancel">Cancel (no freeze)</button></div>';
   }else{
@@ -677,7 +677,7 @@ document.addEventListener('click',e=>{
       if(cur.sp==='swap'){t2[cur.to].score+=base2;finishTurn(false,t2[cur.to].name+' +'+base2+' (swap cancelled)')}
       else finishTurn(false,'Power-up cancelled');
       break}
-    case 'sp-swap':{const tt=session.teams;const s=SWAPMARKS;tt[i].score-=s;tt[cur.to].score+=s;finishTurn(false,tt[cur.to].name+' swapped '+s+' marks with '+tt[i].name+' ('+tt[i].name+' '+tt[i].score+')');break}
+    case 'sp-swap':{const tt=session.teams;const take=Math.min(SWAPMARKS,Math.max(0,tt[i].score));tt[i].score-=take;tt[cur.to].score+=take;finishTurn(false,take>0?tt[cur.to].name+' swapped '+take+' marks with '+tt[i].name+' ('+tt[i].name+' '+tt[i].score+')':tt[i].name+' had no marks to swap, so nothing moved');break}
     case 'sp-freeze':{session.frozen=session.frozen||{};session.frozen[i]=true;finishTurn(false,cur.spMsg+' \u00b7 '+session.teams[i].name+' loses the next turn');break}
     case 'turn':session.turn=i;saveSession();render();break;
     case 'adj':session.teams[i].score+=(+b.dataset.d);saveSession();render();break;
