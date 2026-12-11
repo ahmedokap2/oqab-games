@@ -260,7 +260,7 @@ var COLORS=['#f5513e','#1a8fd6','#2fb36a','#f2a900'];
 var PTS=15, WRONG=15, MAXQ=100, MAXTXT=600;
 var LOCK_SALT='oqab-games-lock';
 var LOCK_HASH='9fab483a31187af096e32684f45a02b27f629c1af8da23ee83c33f196a49b3db';
-var FB_KEY='AIzaSyD5W-faAaLUt4Y1ZcRBNBEp--IemmTcGzc';
+var FB_KEY='';  /* cloud save is off until the Firebase key is restricted; quizzes save to this device and to the Quiz Games library */
 var FB_PROJ='english-vocabulary-53522';
 var FB_COL='quiz_saves';
 var GAMES_KEY='oqg.games.v1';
@@ -602,6 +602,7 @@ function addToLibrary(game){
 
 var fbToken=null;
 function anonToken(){
+  if(!FB_KEY)return Promise.reject(new Error('cloud off'));
   if(fbToken)return Promise.resolve(fbToken);
   return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})})
     .then(function(r){return r.json()}).then(function(j){if(!j.idToken)throw new Error('no token');fbToken=j.idToken;return fbToken});
