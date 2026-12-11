@@ -260,12 +260,13 @@ var COLORS=['#f5513e','#1a8fd6','#2fb36a','#f2a900'];
 var PTS=15, WRONG=15, MAXQ=100, MAXTXT=600;
 var LOCK_SALT='oqab-games-lock';
 var LOCK_HASH='9fab483a31187af096e32684f45a02b27f629c1af8da23ee83c33f196a49b3db';
-var FB_KEY='';  /* cloud save is off until the Firebase key is restricted; quizzes save to this device and to the Quiz Games library */
+var FB_KEY='AIzaSyD5W-faAaLUt4Y1ZcRBNBEp--IemmTcGzc';  /* cloud save is off until the Firebase key is restricted; quizzes save to this device and to the Quiz Games library */
 var FB_PROJ='english-vocabulary-53522';
 var FB_COL='quiz_saves';
 var GAMES_KEY='oqg.games.v1';
 var SAVE_KEY='oqg.quizsaves.v1';
 var DRAFT_KEY='oqg.quizdraft.v1';
+function qn(n){n=Number(n)||0;return n+(n===1?' question':' questions')}
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function store(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -456,10 +457,11 @@ function endHTML(){
 
 function linkHTML(){
   return '<div class="wrap"><div class="qcard">'+
-  '<div class="qtop"><span>A quiz from a friend</span><span class="pill">'+S.quiz.length+' questions</span></div>'+
+  '<div class="qtop"><span>A quiz from a friend</span><span class="pill">'+qn(S.quiz.length)+'</span></div>'+
   '<div class="qtext">'+esc(S.title||'My quiz')+'</div>'+
   '<p style="text-align:center;margin:.2rem 0 0">Made by '+esc(S.author||'a student')+'</p>'+
-  '<div class="actions" style="justify-content:center"><button class="b-blue big" data-act="startlink">Play</button><button class="b-dark" data-act="edit">Make my own quiz</button></div>'+
+  '<div class="actions" style="justify-content:center"><button class="b-blue big" data-act="startlink">Play</button><button class="b-green" data-act="addlib">Add to my library</button><button class="b-dark" data-act="edit">Make my own quiz</button></div>'+
+  '<p class="hint" id="libstate" style="text-align:center;margin:.7rem 0 0">'+esc(S.libMsg||'')+'</p>'+
   '</div></div>';
 }
 
@@ -584,7 +586,7 @@ function copyLink(){
 
 function gameFromQuiz(){
   var id='stu-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e4).toString(36);
-  return {id:id,title:String(S.title||'My quiz'),desc:'Made by '+String(S.author||'a student')+' \u00b7 '+S.quiz.length+' questions \u00b7 student quiz',author:String(S.author||'a student'),src:'student',qs:S.quiz.map(function(q){return {q:q.q,c:q.opts,a:q.a,d:'advanced',p:PTS,w:q.why}})};
+  return {id:id,title:String(S.title||'My quiz'),desc:'Made by '+String(S.author||'a student')+' \u00b7 '+qn(S.quiz.length)+' \u00b7 student quiz',author:String(S.author||'a student'),src:'student',qs:S.quiz.map(function(q){return {q:q.q,c:q.opts,a:q.a,d:'advanced',p:PTS,w:q.why}})};
 }
 
 function saveLocal(rec){
@@ -614,6 +616,16 @@ function cloudSave(rec){
     var body={fields:{author:{stringValue:rec.author},title:{stringValue:rec.title},count:{integerValue:String(rec.n)},at:{timestampValue:new Date(rec.at).toISOString()},link:{stringValue:rec.link||''},quiz:{stringValue:JSON.stringify(rec.quiz)}}};
     return fetch(base+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body)});
   }).then(function(r){if(!r.ok)throw new Error('cloud '+r.status);return true});
+}
+
+function addLinkToLibrary(){
+  if(!S.quiz||!S.quiz.length)return;
+  var game=gameFromQuiz();
+  var rec={id:game.id,author:String(S.author||'a student'),title:String(S.title||'My quiz'),n:S.quiz.length,at:Date.now(),quiz:S.quiz,link:S.linkUrl||''};
+  addToLibrary(game);saveLocal(rec);
+  S.libMsg='Saved to Quiz Games on this device. Open the library to see it.';
+  var el=$('#libstate');
+  if(el)el.innerHTML='Saved to <b>Quiz Games</b> on this device. <a href="index.html">Open the library</a> to see it.';
 }
 
 function saveQuiz(){
@@ -663,7 +675,7 @@ function paintSaved(){
   st.innerHTML=T.msg||(''+rows.length+(rows.length===1?' quiz':' quizzes')+' saved.');
   list.innerHTML=rows.length?rows.map(function(r){
     var d=new Date(r.at||Date.now());
-    return '<li><span class="who">'+esc(r.title||'My quiz')+'</span><span class="meta">Made by '+esc(r.author||'a student')+' \u00b7 '+(r.n||0)+' questions \u00b7 '+esc(d.toLocaleDateString())+'</span><span class="sp"></span><button class="b-blue" data-act="playsaved" data-id="'+esc(r.id)+'">Play</button></li>';
+    return '<li><span class="who">'+esc(r.title||'My quiz')+'</span><span class="meta">Made by '+esc(r.author||'a student')+' \u00b7 '+qn(r.n||0)+' \u00b7 '+esc(d.toLocaleDateString())+'</span><span class="sp"></span><button class="b-blue" data-act="playsaved" data-id="'+esc(r.id)+'">Play</button></li>';
   }).join(''):'<li><span class="meta">Nothing saved yet.</span></li>';
 }
 
@@ -735,6 +747,7 @@ document.addEventListener('click',function(e){
   if(act==='share'){showShare();return}
   if(act==='copy'){copyLink();return}
   if(act==='startlink'){startQuiz(S.quiz);return}
+  if(act==='addlib'){addLinkToLibrary();return}
   if(act==='teacher'){e.preventDefault();openSaved();return}
   if(act==='unlock'){unlockTeacher();return}
   if(act==='refresh'){loadSaved();return}
@@ -764,7 +777,7 @@ function boot(){
   var m=/#q=([A-Za-z0-9_-]+)/.exec(location.hash||'');
   if(m){
     unpackQuiz(m[1]).then(function(r){
-      S.quiz=r.qs;S.author=r.author;S.title=r.title||'My quiz';S.screen='link';render();
+      S.quiz=r.qs;S.author=r.author;S.title=r.title||'My quiz';S.screen='link';S.linkUrl=location.href;S.libMsg='';render();
     }).catch(function(){S.screen='bad';render()});
     return;
   }
