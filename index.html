@@ -328,7 +328,7 @@ function confetti(){const e=['🎉','⭐','🎊','✨','🏆'];let h='';for(let 
 
 /* nav */
 function renderNav(){
-  $('#nav').innerHTML='<button class="brand" data-act="home"><img class="oq-avatar nav-av" src="photo-96.webp" width="26" height="26" alt="" decoding="async">Oqab Practice</button><button data-act="home">Sets</button><a class="navhome" href="https://oqab1.github.io/" title="Mr. Ahmed Oqab home">Home</a>'+(unlocked?'<button data-act="new">New set</button><button data-act="import">Import</button>':'')+'<span class="sp"></span>'+
+  $('#nav').innerHTML='<button class="brand" data-act="home"><img class="oq-avatar nav-av" src="photo-96.webp" width="26" height="26" alt="" decoding="async">Oqab Practice</button><button data-act="home">Sets</button><a class="navhome" href="make-your-own-quiz.html" title="Paste your own questions and play them">Make your own quiz</a><a class="navhome" href="https://oqab1.github.io/" title="Mr. Ahmed Oqab home">Home</a>'+(unlocked?'<button data-act="new">New set</button><button data-act="import">Import</button>':'')+'<span class="sp"></span>'+
   '<button class="tool" data-act="scale" data-d="-0.1" title="Smaller text">A−</button><button class="tool" data-act="scale" data-d="0.1" title="Bigger text">A+</button>'+
   '<button class="tool '+(settings.sound?'on':'off')+'" data-act="sound" title="Sound on/off">'+(settings.sound?'🔊 Sound ON':'🔇 Sound OFF')+'</button><button class="tool" data-act="dark" title="Dark mode">'+(settings.dark?'☀️ Light':'🌙 Dark')+'</button><button class="tool" data-act="full" title="Full screen">⛶</button>'+('<button class="tool'+(unlocked?' on':'')+'" data-act="lock" title="Teacher panel" aria-label="Teacher panel">⚙️</button>');
   navCompact();
@@ -375,12 +375,12 @@ function navCompact(){
 /* home */
 function renderHome(){
   document.body.className='';
-  let h='<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>Practice Sets</h1><p>Choose a set, set up teams, and begin. Progress is saved on this device.</p><div class="visits" id="visits" hidden></div><p style="margin:.7rem 0 0"><button class="b-dark" data-act="help">How to play</button></p></div><div class="wrap">';
+  let h='<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>Practice Sets</h1><p>Choose a set, set up teams, and begin. Progress is saved on this device.</p><div class="visits" id="visits" hidden></div><p style="margin:.7rem 0 0"><button class="b-dark" data-act="help">How to play</button> <a class="b-green" style="display:inline-block;text-decoration:none;border-radius:.4rem;padding:.6rem 1rem;color:#fff;min-height:2.75rem" href="make-your-own-quiz.html">Make your own quiz</a></p><p class="small" style="margin:.45rem 0 0"><a style="color:#9fc9ff" href="how-to-make-a-quiz.html">How to make a quiz</a></p></div><div class="wrap">';
   if(session){const g=gameById(session.gid);if(g){const done=Object.keys(session.used||{}).length;h+='<div class="panel resume"><div><b>Game in progress:</b> '+esc(g.title)+' ('+modeName(session.mode)+', '+session.teams.length+' teams'+(session.mode==='board'?', '+done+'/'+g.qs.length+' done':'')+')</div><div class="row"><button class="b-red" data-act="resume">Resume</button><button class="b-dark" data-act="discard">Discard</button></div></div>'}}
   h+='<div class="grid">';
   for(const g of games){
     h+='<div class="card"><div class="hd">'+esc(g.title)+'</div><div class="bd"><div class="meta">'+g.qs.length+' questions · multiple choice</div><div class="desc">'+esc(g.desc||'')+'</div>'+
-    '<div class="btns"><button class="b-red big" data-act="setup" data-id="'+g.id+'">Play</button><button class="b-blue" data-act="slides" data-id="'+g.id+'">Review</button></div>'+(g.url?'<p class="small" style="margin:.7rem 0 0"><a style="color:#1a6fbf" href="'+esc(g.url)+'" target="_blank" rel="noopener">Open the Grade 3 lesson page (solo quiz on a phone) &rarr;</a></p>':'')+
+    '<div class="btns"><button class="b-red big" data-act="setup" data-id="'+g.id+'">Play</button><button class="b-blue" data-act="slides" data-id="'+g.id+'">Review</button></div>'+'<p class="small" style="margin:.5rem 0 0"><a style="color:#1a6fbf" href="make-your-own-quiz.html">Make a quiz like this &rarr;</a></p>'+(g.url?'<p class="small" style="margin:.7rem 0 0"><a style="color:#1a6fbf" href="'+esc(g.url)+'" target="_blank" rel="noopener">Open the Grade 3 lesson page (solo quiz on a phone) &rarr;</a></p>':'')+
     (unlocked?'<div class="btns"><button class="b-purple" data-act="edit" data-id="'+g.id+'">Edit</button><button class="b-pink" data-act="dup" data-id="'+g.id+'">Duplicate</button><button class="b-teal" data-act="export" data-id="'+g.id+'">Export</button>'+
     (S.confirmDel===g.id?'<button class="b-dark" data-act="del" data-id="'+g.id+'">Sure? Delete</button>':'<button class="b-dark" data-act="askdel" data-id="'+g.id+'">🗑</button>')+'</div>':'')+'</div></div>';
   }
@@ -775,4 +775,3 @@ applyScale();applyDark();render();
 </script>
 </body>
 </html>
-
