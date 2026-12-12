@@ -219,7 +219,7 @@ html.dark .sp-earn{background:#4a3c12;color:#ffe9a8}
 <noscript><div style="max-width:46rem;margin:1.5rem auto;padding:0 1rem;font-family:'Bree Serif',Georgia,serif;line-height:1.6"><h2 style="margin:0 0 .5rem">Oqab Practice &mdash; English quiz games by Mr. Ahmed Oqab</h2><p>Practice sets and team quiz games for English, made by Mr. Ahmed Oqab, an English teacher in Riyadh, Saudi Arabia. Every set is multiple choice with an explanation under each answer: comparatives and superlatives, linking verbs, reading texts such as Reality TV and Society, descriptive writing, and vocabulary from Sadlier Vocabulary Workshop Level B.</p><ul><li><a href="https://oqab1.github.io/oqab-games/make-your-own-quiz.html">Make your own quiz</a> &mdash; paste your questions and play them</li><li><a href="https://oqab1.github.io/oqab-games/how-to-make-a-quiz.html">How to make a quiz</a> &mdash; the text format and the rules for good questions</li><li><a href="https://oqab1.github.io/oqab-games/g3-earth-and-its-neighbors.html">Earth and Its Neighbors</a> &mdash; a Grade 3 reading quiz</li><li><a href="https://oqab1.github.io/english-vocabulary/">Oqab Vocabulary</a> &mdash; 300 words in 15 units, with flashcards, games and quizzes</li><li><a href="https://oqab1.github.io/">Mr. Ahmed Oqab</a> &mdash; home</li></ul><p>This page plays the games in the browser, so turn JavaScript on to use it.</p></div></noscript>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<footer class="credit"><img class="oq-avatar foot-av" src="photo-96.webp" width="26" height="26" alt="" decoding="async">Created by <b>Mr. Ahmed Oqab</b><span class="ver" style="display:block;font-size:.72rem;letter-spacing:.05em;margin-top:.2rem;font-weight:normal;opacity:.75">v1.13 · 11 Dec 2026</span><span class="wa-row"><a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950" title="WhatsApp Saudi Arabia"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">SA</span></a></span></footer>
+
 <div id="toast"></div>
 <div id="fx"></div>
 <script>
@@ -246,9 +246,6 @@ if(!Array.isArray(settings.names)||settings.names.length<10)settings.names=defNa
 let games=store.get('oqg.games.v1',null);
 if(!Array.isArray(games)||!games.length){games=JSON.parse(JSON.stringify(SEED));store.set('oqg.games.v1',games)}
 const SEEDV='2026-12-11d';
-const LOCK_SALT='oqab-games-lock';   // mixed into the code before hashing; keep it as it is
-const LOCK_HASH='9fab483a31187af096e32684f45a02b27f629c1af8da23ee83c33f196a49b3db';   // SHA-256 of LOCK_SALT + ':' + the code. The digits themselves are not in this file.
-// to change the code: run sha256 of  LOCK_SALT + ':' + newcode  and paste the hex here
 const rotr=(x,n)=>((x>>>n)|(x<<(32-n)));
 function sha256hex(msg){
   const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
@@ -291,7 +288,7 @@ try{const sv=store.get('oqg.seedv',null);if(sv!==SEEDV){const byId={};SEED.forEa
 let session=store.get('oqg.session.v1',null);
 if(session&&session.special){const okSp={steal:1,swap:1,freeze:1};for(const k in session.special){if(!okSp[session.special[k]])delete session.special[k]}}
 let S={screen:'home'};   // UI state (not persisted)
-let unlocked=false;      // editing and deleting are locked on every visit; the lock button asks for the code and compares its hash to LOCK_HASH
+let unlocked=false;      // editing and deleting are locked on every visit; the lock button only unlocks when this device is signed in as the teacher on the main site
 const MANAGE_ACTIONS=['new','import','edit','dup','del','askdel','reset','export','doimport'];
 let lastScreen=null;      // last screen rendered, so returning to the dashboard counts as a visit
 let visitSeq=0;           // keeps out-of-order counter answers from overwriting a newer number
@@ -670,9 +667,7 @@ function render(){
     if(unlocked){
       $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">Signed in as the teacher.</p><p class="small" style="margin-top:.6rem">Editing, importing and deleting games are open while this panel is unlocked.</p><p class="small" style="margin-top:.6rem;opacity:.7">Nothing else here yet. More teacher settings will be added into this panel.</p><div class="row" style="justify-content:center;margin-top:.7rem"><button class="b-dark" data-act="lockoff">Lock</button><button class="b-green" data-act="lockdone">Done</button></div></div></div>');
     } else {
-    $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">Enter the teacher code to open the teacher panel.</p><input id="lockcode" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code"><div class="row" style="justify-content:center;margin-top:.7rem"><button class="b-green" data-act="lockok">Unlock</button><button class="b-dark" data-act="lockcancel">Cancel</button></div></div></div>');
-    const inp=document.getElementById('lockcode');
-    if(inp){inp.focus();inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();const ok=document.querySelector('[data-act=lockok]');if(ok)ok.click()}})}
+    $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">Sign in as the teacher on the main site (oqab1.github.io) on this device, then open the teacher panel here.</p><div class="row" style="justify-content:center;margin-top:.7rem"><a class="b-green" href="https://oqab1.github.io/" target="_blank" rel="noopener" style="text-decoration:none">Open the main site</a><button class="b-dark" data-act="lockcancel">Close</button></div></div></div>');
     }
   }
 }
@@ -706,7 +701,7 @@ document.addEventListener('click',e=>{
     case 'lockoff':unlocked=false;S.lockDlg=false;S={screen:'home'};render();toast('Locked');break;
     case 'lockdone':S.lockDlg=false;render();break;
     case 'lockcancel':S.lockDlg=false;render();break;
-    case 'lockok':{const inp=document.getElementById('lockcode');const v=inp?inp.value.trim():'';if(v&&sha256hex(LOCK_SALT+':'+v)===LOCK_HASH){unlocked=true;S.lockDlg=true;render();toast('Unlocked — editing is on')}else{toast('Wrong code');if(inp){inp.value='';inp.focus()}}break}
+    case 'lockok':{let tu='';try{tu=localStorage.getItem('oq_teacher_uid')||''}catch(e){}if(tu){unlocked=true;S.lockDlg=true;render();toast('Unlocked — editing is on')}else{toast('Sign in as the teacher on the main site first');}break}
     case 'resume':S={screen:'play'};cur=null;render();if(session.mode==='quick'&&session.pos<session.order.length)openQ(session.order[session.pos]);break;
     case 'discard':session=null;saveSession();render();break;
     case 'setup':go('setup',{gid:id});break;
