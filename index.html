@@ -181,6 +181,8 @@ html{font-size:calc(var(--scale) * clamp(16px, min(1.35vw, 2.4vh), 44px))}
 }
 
 /* compact nav (added v1.1): keeps the top bar on one row on a phone */
+/* the secondary tools live in the shared drawer now, so the page bar keeps only its links */
+#nav .tool{display:none!important}
 #nav-more-panel{position:fixed;right:.5rem;z-index:60;background:#fffdf7;border:1px solid #ded3bf;border-radius:.6rem;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:.45rem;display:flex;flex-direction:column;gap:.4rem;min-width:11.5rem}
 #nav-more-panel[hidden]{display:none}
 #nav-more-panel .tool{display:block;width:100%;text-align:left;background:#f4efe4;color:#2b2b2b;border:1px solid #ded3bf;border-radius:.4rem;min-height:2.7rem;font-size:1rem;padding:.5rem .7rem;margin:0}
@@ -352,42 +354,21 @@ function renderNav(){
   navCompact();
 }
 
-/* v1.1: if the top bar needs more than one row, move the small tools behind a More button */
+/* the small tools no longer float under the header as a "..." panel: the shared
+   drawer carries them on a phone, where there is room to label them properly */
 function navCompact(){
-  const nav=document.getElementById('nav'); if(!nav)return;
-  const old=document.getElementById('nav-more-panel'); if(old)old.remove();
-  const oldb=document.getElementById('nav-more'); if(oldb)oldb.remove();
-  nav.classList.remove('compact');
-  const rows=new Set([].map.call(nav.children,c=>c.offsetTop));
-  if(rows.size<=1)return;
-  nav.classList.add('compact');
-  const more=document.createElement('button');
-  more.id='nav-more'; more.className='tool'; more.type='button';
-  more.setAttribute('aria-label','More controls'); more.setAttribute('aria-expanded','false'); more.title='More controls';
-  more.textContent='\u22ef';
-  nav.appendChild(more);
-  const panel=document.createElement('div');
-  panel.id='nav-more-panel'; panel.hidden=true; panel.setAttribute('role','menu'); panel.setAttribute('aria-label','More controls');
-  [].slice.call(nav.querySelectorAll('.tool')).forEach(function(t){if(t!==more)panel.appendChild(t)});
-  document.body.appendChild(panel);
-  more.addEventListener('click',function(e){
-    e.preventDefault(); e.stopPropagation();
-    const show=panel.hidden;
-    panel.hidden=!show;
-    more.setAttribute('aria-expanded',String(show));
-    if(show){const r=nav.getBoundingClientRect(); panel.style.top=Math.round(r.bottom+4)+'px';}
-  });
-  if(!window.__navMoreBound){
-    window.__navMoreBound=true;
-    document.addEventListener('click',function(e){
-      const p=document.getElementById('nav-more-panel'); if(!p||p.hidden)return;
-      if(p.contains(e.target)||e.target.id==='nav-more')return;
-      p.hidden=true; const b=document.getElementById('nav-more'); if(b)b.setAttribute('aria-expanded','false');
-    });
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){const p=document.getElementById('nav-more-panel'); if(p)p.hidden=true;}});
-    let rt=null;
-    window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){try{render()}catch(e){}},150)});
-  }
+  window.OQNavTools=function(){
+    const find=(act,d)=>document.querySelector('#nav [data-act="'+act+'"]'+(d?'[data-d="'+d+'"]':''));
+    const list=[
+      {label:'Smaller text',run:function(){const b=find('scale','-0.1');if(b)b.click();}},
+      {label:'Bigger text',run:function(){const b=find('scale','0.1');if(b)b.click();}},
+      {label:(settings.sound?'Sound: on':'Sound: off'),on:!!settings.sound,run:function(){const b=find('sound');if(b)b.click();}},
+      {label:(settings.dark?'Light mode':'Dark mode'),on:!!settings.dark,run:function(){const b=find('dark');if(b)b.click();}},
+      {label:'Full screen',run:function(){const b=find('full');if(b)b.click();}}
+    ];
+    if(!unlocked){const l=find('lock');if(l)list.push({label:'Unlock teacher tools',run:function(){l.click();}});}
+    return list;
+  };
 }
 
 /* home */
