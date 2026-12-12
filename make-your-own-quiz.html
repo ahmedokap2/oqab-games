@@ -330,34 +330,36 @@ function parse(text){
   var WANT=['A','B','C','D'];
   function close(){
     if(!cur)return;
-    var L=cur.line;
-    if(!cur.q)errors.push({line:L,msg:'The question is empty. Write it after Q:.'});
+    var L=cur.line, perr=[];
+    function add(line,msg){perr.push({line:line,msg:msg})}
+    if(!cur.q)add(L,'The question is empty. Write it after Q:.');
     var got=cur.opts.map(function(o){return o.letter});
     var dup=got.filter(function(l,i){return got.indexOf(l)!==i});
     var missing=WANT.filter(function(l){return got.indexOf(l)<0});
-    if(!cur.opts.length)errors.push({line:L,msg:'This question has no options. Add A), B), C) and D).'});
+    if(!cur.opts.length)add(L,'This question has no options. Add A), B), C) and D).');
     else{
-      // one error per problem: a repeated letter is reported once, not also as a missing option
-      if(dup.length)errors.push({line:L,msg:'Option '+dup[0]+') is used twice. Use A), B), C) and D) once each.'});
-      else if(missing.length)errors.push({line:L,msg:'This question needs four options. Missing: '+missing.map(function(l){return l+')'}).join(', ')+'.'});
-      else if(got.filter(function(l){return WANT.indexOf(l)<0}).length)errors.push({line:L,msg:'Options must be lettered A), B), C) and D).'});
-      cur.opts.forEach(function(o){if(!o.text)errors.push({line:o.line,msg:'Option '+o.letter+') is empty.'})});
-      var byText={};
+      if(dup.length)add(L,'Option '+dup[0]+') is used twice. Use A), B), C) and D) once each.');
+      else if(missing.length)add(L,'This question needs four options. Missing: '+missing.map(function(l){return l+')'}).join(', ')+'.');
+      else if(got.filter(function(l){return WANT.indexOf(l)<0}).length)add(L,'Options must be lettered A), B), C) and D).');
+      var empty=cur.opts.filter(function(o){return !o.text})[0];
+      if(empty)add(empty.line,'Option '+empty.letter+') is empty.');
+      var byText={},dupt=null;
       cur.opts.forEach(function(o){
         var k=o.text.toLowerCase().replace(/\s+/g,' ').replace(/[.?!,;:]+$/,'').trim();
         if(!k)return;
-        if(byText[k])errors.push({line:o.line,msg:'Option '+o.letter+') has the same text as option '+byText[k]+'). Two choices cannot be the same.'});
+        if(byText[k]){if(!dupt)dupt={line:o.line,msg:'Option '+o.letter+') has the same text as option '+byText[k]+'). Two choices cannot be the same.'}}
         else byText[k]=o.letter;
       });
+      if(dupt)add(dupt.line,dupt.msg);
     }
     var byL={};cur.opts.forEach(function(o){if(!(o.letter in byL))byL[o.letter]=o.text});
     var complete=WANT.every(function(l){return typeof byL[l]==='string'&&byL[l]});
-    if(!cur.answer&&!cur.ansLine)errors.push({line:L,msg:'This question has no ANSWER: line.'});
-    else if(WANT.indexOf(cur.answer)<0)errors.push({line:cur.ansLine,msg:'ANSWER: '+cur.answer+' is not A, B, C or D.'});
-    else if(!byL[cur.answer])errors.push({line:cur.ansLine,msg:'ANSWER: '+cur.answer+' is not one of this question\'s options.'});
-    if(!cur.why)errors.push({line:L,msg:'This question has no WHY: line. Add one short explanation.'});
+    if(!cur.answer&&!cur.ansLine)add(L,'This question has no ANSWER: line.');
+    else if(WANT.indexOf(cur.answer)<0)add(cur.ansLine,'ANSWER: '+(cur.answer||'(empty)')+' is not A, B, C or D.');
+    else if(!byL[cur.answer])add(cur.ansLine,'ANSWER: '+cur.answer+' is not one of this question\'s options.');
+    if(!cur.why)add(L,'This question has no WHY: line. Add one short explanation.');
     var nq=normQ(cur.q);
-    if(nq){if(seen[nq])errors.push({line:L,msg:'This question is the same as the one on line '+seen[nq]+'.'});else seen[nq]=L}
+    if(nq){if(seen[nq])add(L,'This question is the same as the one on line '+seen[nq]+'.');else seen[nq]=L}
     if(complete&&cur.answer&&byL[cur.answer]){
       var list=WANT.map(function(l){return byL[l]});
       var ai=WANT.indexOf(cur.answer);
@@ -366,6 +368,8 @@ function parse(text){
         warnings.push({line:L,msg:'The right answer is the longest option. The rule is that it should never be the longest.'});
       qs.push({line:L,q:cur.q,opts:list,a:ai,why:cur.why});
     }
+    // one error per problem: the first thing to fix is the only thing shown, so the student fixes one line and checks again
+    if(!cur.flagged&&perr.length)errors.push(perr[0]);
     cur=null;
   }
   lines.forEach(function(raw,idx){
@@ -377,7 +381,7 @@ function parse(text){
     if(mA){if(!cur){errors.push({line:n,msg:'This line comes before any question. Start with a Q: line.'});return}
       var a=mA[1].toUpperCase(),letter=(a.match(/[A-D]/)||[''])[0];
       cur.answer=letter;cur.ansLine=n;
-      if(!letter)errors.push({line:n,msg:'ANSWER: '+(mA[1].trim()||'(empty)')+' is not A, B, C or D.'});
+      if(!letter){errors.push({line:n,msg:'ANSWER: '+(mA[1].trim()||'(empty)')+' is not A, B, C or D.'});cur.flagged=true}
       return}
     var mW=/^(WHY|BECAUSE|EXPLANATION)\s*[:.)]?\s*(.*)$/i.exec(t);
     if(mW){if(!cur){errors.push({line:n,msg:'This line comes before any question. Start with a Q: line.'});return}
@@ -385,6 +389,7 @@ function parse(text){
     var mO=/^([A-Da-d])\s*[).:\-]\s*(.*)$/.exec(t);
     if(mO){if(!cur){errors.push({line:n,msg:'This line comes before any question. Start with a Q: line.'});return}
       cur.opts.push({letter:mO[1].toUpperCase(),text:mO[2].trim(),line:n});return}
+    if(cur)cur.flagged=true;
     errors.push({line:n,msg:'I do not know this line. A question starts with Q:, then A) B) C) D), then ANSWER: and WHY:.'});
   });
   close();
