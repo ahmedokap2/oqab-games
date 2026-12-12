@@ -739,7 +739,9 @@ function playSaved(id){
 }
 
 function saveDraft(){
-  put(DRAFT_KEY,{text:S.text,author:S.author,title:S.title});
+  // nothing is written to this device: on a shared laptop the next student must not
+  // inherit the previous one's name or questions, so the page always opens clean
+  try{localStorage.removeItem(DRAFT_KEY)}catch(e){}
 }
 
 document.addEventListener('click',function(e){
@@ -781,9 +783,10 @@ document.addEventListener('keydown',function(e){
   }
 });
 
-function boot(){
-  var d=store(DRAFT_KEY,null);
-  if(d&&typeof d==='object'){S.text=String(d.text||'');S.author=String(d.author||'');S.title=String(d.title||'')}
+function boot(first){
+  // a draft saved by an older build is removed on sight, and never restored
+  try{localStorage.removeItem(DRAFT_KEY)}catch(e){}
+  if(first){S.text='';S.author='';S.title='';}
   var m=/#q=([A-Za-z0-9_-]+)/.exec(location.hash||'');
   if(m){
     unpackQuiz(m[1]).then(function(r){
@@ -793,8 +796,8 @@ function boot(){
   }
   render();
 }
-window.addEventListener('hashchange',function(){boot()});
-boot();
+window.addEventListener('hashchange',function(){boot(false)});
+boot(true);
 })();
 </script>
 
