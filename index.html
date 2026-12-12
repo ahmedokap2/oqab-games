@@ -214,6 +214,14 @@ html.dark .sp-earn{background:#4a3c12;color:#ffe9a8}
 @media(max-width:520px){.hero .hero-av{width:52px;height:52px}}
 </style>
 <style id="oq-publish-11dec">body.play .wrap{padding-bottom:6rem}@media(max-width:719px){body.play .wrap{padding-bottom:.5rem}}.topbar h2{padding:.15rem .45rem;border-radius:.35rem;line-height:1.25}@media(max-width:700px){.topbar{flex-wrap:wrap!important}.topbar h2{flex:1 1 100%!important;order:-1;font-size:.95rem!important;line-height:1.25!important;padding:.25rem .45rem!important;overflow-wrap:anywhere}.topbar .pill,.topbar button{flex:0 0 auto}}</style><link rel="stylesheet" href="/shared/nav.css">
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
 </head>
 <body>
 <noscript><div style="max-width:46rem;margin:1.5rem auto;padding:0 1rem;font-family:'Bree Serif',Georgia,serif;line-height:1.6"><h2 style="margin:0 0 .5rem">Oqab Practice &mdash; English quiz games by Mr. Ahmed Oqab</h2><p>Practice sets and team quiz games for English, made by Mr. Ahmed Oqab, an English teacher in Riyadh, Saudi Arabia. Every set is multiple choice with an explanation under each answer: comparatives and superlatives, linking verbs, reading texts such as Reality TV and Society, descriptive writing, and vocabulary from Sadlier Vocabulary Workshop Level B.</p><ul><li><a href="https://oqab1.github.io/oqab-games/make-your-own-quiz.html">Make your own quiz</a> &mdash; paste your questions and play them</li><li><a href="https://oqab1.github.io/oqab-games/how-to-make-a-quiz.html">How to make a quiz</a> &mdash; the text format and the rules for good questions</li><li><a href="https://oqab1.github.io/english-vocabulary/">Oqab Vocabulary</a> &mdash; 300 words in 15 units, with flashcards, games and quizzes</li><li><a href="https://oqab1.github.io/">Mr. Ahmed Oqab</a> &mdash; home</li></ul><p>This page plays the games in the browser, so turn JavaScript on to use it.</p></div></noscript>
@@ -338,7 +346,7 @@ function confetti(){const e=['🎉','⭐','🎊','✨','🏆'];let h='';for(let 
 
 /* nav */
 function renderNav(){
-  $('#nav').innerHTML='<button class="brand" data-act="home"><img class="oq-avatar nav-av" src="photo-96.webp" width="26" height="26" alt="" decoding="async">Oqab Practice</button><button data-act="home">Sets</button><a class="navhome" href="make-your-own-quiz.html" title="Paste your own questions and play them">Make your own quiz</a><a class="navhome" href="https://oqab1.github.io/" title="Mr. Ahmed Oqab home">Home</a>'+(unlocked?'<button data-act="new">New set</button><button data-act="import">Import</button>':'')+'<span class="sp"></span>'+
+  $('#nav').innerHTML='<button class="brand" data-act="home">Oqab Practice</button><button data-act="home">Sets</button><a class="navhome" href="make-your-own-quiz.html" title="Paste your own questions and play them">Make your own quiz</a><a class="navhome" href="https://oqab1.github.io/" title="Mr. Ahmed Oqab home">Home</a>'+(unlocked?'<button data-act="new">New set</button><button data-act="import">Import</button>':'')+'<span class="sp"></span>'+
   '<button class="tool" data-act="scale" data-d="-0.1" title="Smaller text">A−</button><button class="tool" data-act="scale" data-d="0.1" title="Bigger text">A+</button>'+
   '<button class="tool '+(settings.sound?'on':'off')+'" data-act="sound" title="Sound on/off">'+(settings.sound?'🔊 Sound ON':'🔇 Sound OFF')+'</button><button class="tool" data-act="dark" title="Dark mode">'+(settings.dark?'☀️ Light':'🌙 Dark')+'</button><button class="tool" data-act="full" title="Full screen">⛶</button>'+('<button class="tool'+(unlocked?' on':'')+'" data-act="lock" title="Teacher panel" aria-label="Teacher panel">⚙️</button>');
   navCompact();
