@@ -667,7 +667,7 @@ function render(){
     if(unlocked){
       $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">Signed in as the teacher.</p><p class="small" style="margin-top:.6rem">Editing, importing and deleting games are open while this panel is unlocked.</p><p class="small" style="margin-top:.6rem;opacity:.7">Nothing else here yet. More teacher settings will be added into this panel.</p><div class="row" style="justify-content:center;margin-top:.7rem"><button class="b-dark" data-act="lockoff">Lock</button><button class="b-green" data-act="lockdone">Done</button></div></div></div>');
     } else {
-    $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">Sign in as the teacher on the main site (oqab1.github.io) on this device, then open the teacher panel here.</p><div class="row" style="justify-content:center;margin-top:.7rem"><a class="b-green" href="https://oqab1.github.io/" target="_blank" rel="noopener" style="text-decoration:none">Open the main site</a><button class="b-dark" data-act="lockcancel">Close</button></div></div></div>');
+    $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">Sign in as the teacher in the header of this page, then open the teacher panel.</p><div class="row" style="justify-content:center;margin-top:.7rem"><a class="b-green" href="https://oqab1.github.io/" target="_blank" rel="noopener" style="text-decoration:none">Open the main site</a><button class="b-dark" data-act="lockcancel">Close</button></div></div></div>');
     }
   }
 }
@@ -701,7 +701,7 @@ document.addEventListener('click',e=>{
     case 'lockoff':unlocked=false;S.lockDlg=false;S={screen:'home'};render();toast('Locked');break;
     case 'lockdone':S.lockDlg=false;render();break;
     case 'lockcancel':S.lockDlg=false;render();break;
-    case 'lockok':{let tu='';try{tu=localStorage.getItem('oq_teacher_uid')||''}catch(e){}if(tu){unlocked=true;S.lockDlg=true;render();toast('Unlocked — editing is on')}else{toast('Sign in as the teacher on the main site first');}break}
+    case 'lockok':{const isT=!!(window.OQTeacher&&OQTeacher.state&&OQTeacher.state.isTeacher);if(isT){unlocked=true;S.lockDlg=true;render();toast('Unlocked \u2014 editing is on')}else{toast('Sign in as the teacher first, in the header')}break}
     case 'resume':S={screen:'play'};cur=null;render();if(session.mode==='quick'&&session.pos<session.order.length)openQ(session.order[session.pos]);break;
     case 'discard':session=null;saveSession();render();break;
     case 'setup':go('setup',{gid:id});break;
@@ -787,6 +787,8 @@ applyScale();applyDark();render();
 </script>
 
 <div data-oqfooter></div>
+<script src="/shared/firebase-config.js"></script>
+<script src="/shared/teacher.js"></script>
 <script src="/shared/footer.js"></script>
 <script src="/shared/nav.js"></script>
 </body>
